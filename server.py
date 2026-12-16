@@ -21,7 +21,7 @@ studio=None
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version='CLIPTORA/0.1.21'
+    server_version='CLIPTORA/0.1.22'
 
     def log_message(self, fmt, *args):
         if not self.path.startswith('/api/status'):
@@ -57,6 +57,10 @@ class Handler(BaseHTTPRequestHandler):
             parsed=urlparse(self.path)
             if parsed.path in ('/','/index.html'):
                 return self.send_blob((HERE/'web'/'index.html').read_bytes(),'text/html')
+            if parsed.path=='/dashboard.css':
+                return self.send_blob((HERE/'web'/'dashboard.css').read_bytes(),'text/css; charset=utf-8')
+            if parsed.path=='/dashboard.js':
+                return self.send_blob((HERE/'web'/'dashboard.js').read_bytes(),'application/javascript; charset=utf-8')
             if parsed.path=='/assets/cliptora-icon.svg':
                 return self.send_blob((HERE/'assets'/'cliptora-icon.svg').read_bytes(),'image/svg+xml')
             if parsed.path=='/api/status':

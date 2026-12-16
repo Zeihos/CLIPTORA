@@ -17,6 +17,8 @@ if not SCANNER.is_file():
 bundle_ai = os.environ.get('CLIPTORA_WITH_AI', '0') == '1'
 extra_datas = [
     (str(ROOT / 'web' / 'index.html'), 'web'),
+    (str(ROOT / 'web' / 'dashboard.css'), 'web'),
+    (str(ROOT / 'web' / 'dashboard.js'), 'web'),
     (str(ROOT / 'assets' / 'cliptora-icon.svg'), 'assets'),
 ]
 extra_binaries = [(str(SCANNER), 'tools')]

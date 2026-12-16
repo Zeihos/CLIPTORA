@@ -1,2 +1,2 @@
 CLIPTORA
-0.1.21-alpha — persistent per-video stage timing and lightweight Python process memory diagnostics.
+0.1.22-alpha — redesigned Russian glass dashboard with live project data and preserved editing workflow.
